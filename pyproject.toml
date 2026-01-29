@@ -1,0 +1,68 @@
+[project]
+name = "a-triade-aovivo"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Anwar Hermuche",email = "anwarhermuche2@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0.0"
+dependencies = [
+    "langchain-openai (>=1.1.7,<2.0.0)",
+    "yfinance (>=1.1.0,<2.0.0)",
+    "pandas (>=3.0.0,<4.0.0)",
+    "fastapi[standard] (>=0.128.0,<0.129.0)"
+]
+
+[tool.poetry]
+packages = [{include = "a_triade_aovivo", from = "."}]
+
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.14.14"
+
+[tool.ruff]
+
+# Versão do Python alvo
+target-version = "py313"
+
+# Excluir pastas comuns que não devem ser verificadas
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+# Regras para ativar:
+# E: pycodestyle (erros)
+# F: Pyflakes
+# I: isort (ordenação de imports)
+# B: flake8-bugbear (bugs comuns)
+select = ["E", "F", "I", "B"]
+
+# Regras para ignorar (se necessário)
+ignore = []
+
+# Permitir autofix para todas as regras ativadas (quando aplicável)
+fixable = ["ALL"]
+
+[tool.ruff.format]
+# Usar aspas duplas (padrão do Black)
+quote-style = "double"
+
+# Identação com espaços
+indent-style = "space"
+
+# Respeitar vírgulas finais (trailing commas)
+skip-magic-trailing-comma = false
+
+# Ordenação de imports (seção do isort)
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
